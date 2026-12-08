@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme{
+  --color-primary: #8C5843;
+  --color-secondary: #F5EFEB;
+  --color-neutral: #FAF7F2;
+  --color-darkText: #36241C;
+  --color-greish: #E8E2DF;
+  --color-pink: #F5D0DA;
+
+  --font-header: "Playfair Display", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+}
