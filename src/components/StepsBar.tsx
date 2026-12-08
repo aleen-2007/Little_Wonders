@@ -24,7 +24,7 @@ function StepsBar() {
 
   return (
     <div className="flex gap-4 items-center justify-start w-full mt-6 bg-neutral p-4 rounded-lg sticky top-16 z-10">
-      {steps.map((step, index) => {
+      {steps.map((step) => {
      
         const isActive = activeStep === step.num;
 

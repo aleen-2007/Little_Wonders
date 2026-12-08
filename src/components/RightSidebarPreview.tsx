@@ -15,16 +15,27 @@ import {
 } from "lucide-react";
 
 function RightSidebarPreview() {
+  const [isloading,setIsLoding]=useState<boolean>(false);
   const [isFavorite, setIsFavorite] = useState<boolean>(false);
   const [imageUrl,setImageUrl]=useState<string>("");
   useEffect(()=>{
     const fetchImage= async ()=>{
+      setIsLoding(true);
       const response=await fetch("https://6b1072afc997849d0c51cb87.mockapi.io/products",{method:"GET"});
       const data=await response.json();
       setImageUrl(data[0]?.image);
+      setIsLoding(false);
     }
     fetchImage();
   },[])
+
+  if(isloading){
+    return(
+      <div className="p-8 flex items-center justify-center">
+      <p className="text-2xl font-bold">Loading...</p>
+      </div>
+    )
+  }
   return (
     <div className="w-2/5 min-w-0 flex flex-col gap-5 sticky top-20">
       {/* Live Patron Preview Card */}

@@ -4,8 +4,7 @@ import IdentitySection from "../components/IdentitySection";
 import MediaSection from "../components/MediaSection";
 import SpecsAndPricingSection from "../components/SpecsAndPricingSection";
 import RightSidebarPreview from "../components/RightSidebarPreview";
-import Header from "../components/Header";
-import SideBar from "../components/SideBar";
+
 
 function AddProductPage() {
   return (
