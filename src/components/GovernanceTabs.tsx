@@ -1,5 +1,5 @@
 import { useState } from "react";
-const ArtisanApps=()=>{
+const GovernanceTabs=()=>{
     const tabs=[
         {id: "overview", label: "All Overview"},
         {id:"sellers", label:"Artisan Sellers & Guilds (64)"},
@@ -31,4 +31,4 @@ const ArtisanApps=()=>{
     )
 }
 
-export default ArtisanApps;
+export default GovernanceTabs;
