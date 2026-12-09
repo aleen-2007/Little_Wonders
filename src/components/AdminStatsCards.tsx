@@ -69,10 +69,12 @@ const AdminStatsCards=()=>{
           <div className="flex justify-between items-center mt-4 bg-greish rounded-xl w-full p-5 gap-4 flex-1">
             <div className="flex text-sm">
               <Sprout className="bg-pink rounded-full p-1 w-6 h-6 text-primary mr-1"/>
-              <span className="font-semibold text-primary text-center">Verified Circular Footprint:</span>
+              <div className="ml-2">
+            <span className="font-semibold text-primary text-center">Verified Circular Footprint:</span>
             <span className="text-xs"> 4.2 Metric Tons Plastic Avoided through FSC-Certified Honeycomb Wraps & Waxed Cord. </span>
+              </div>
             </div>
-            <div className="flex items-center">
+            <div className="flex justify-center items-center">
               <TreePine className="h-5 w-5"/>
               <span className="text-xs font-semibold">100% Carbon-Neutral Shipping Offsets Cleared</span>
               </div>
