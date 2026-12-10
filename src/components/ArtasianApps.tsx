@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
+import { Video, X } from "lucide-react";
+
 
 const ArtasianApps=()=>{
 const [isLoading, setIsLoading] = useState<boolean>(false);
 const [images, setImages] = useState<any[]>([]);
-
+const [activeIds,setActiveIds]=useState<string[]>([]);
+const toggleCardBtn=(id:string)=>{
+  setActiveIds((prev)=>prev.includes(id)? prev.filter((item)=>item !== id): [...prev,id]);
+}
 
 useEffect(() => {
   const fetchApps = async () => {
@@ -23,6 +28,10 @@ if (isLoading) {
       </div>
     );
   }
+
+  const handleDelete=(idToDelete:string)=>{
+   setImages((prev) => prev.filter((image) => image.id !== idToDelete));
+  }
     return(
          <div>
         <div className="flex justify-between items-center mt-15">
@@ -35,6 +44,7 @@ if (isLoading) {
 
         <div className="flex mt-3 gap-4">
             {images.map((item)=>{
+              const isClicked= activeIds.includes(item.id);
                 const badges=item.name==="Kanto Ceramics"?["Material Provenance", "Fair Wage Guild", "Studio Video"]:
                 item.name==="Weaver's Nest"?["Indigenous Guild", "Plant Dye Purity", "Fair Return %"]:
                 ["Lifetime Warranty", "Metal Toxicology Test"];
@@ -61,8 +71,20 @@ if (isLoading) {
                        )}
                        </div>
 
-                       <div className="flex">
-                        
+                       <div className="flex gap-2 items-center mt-3">
+                        <button type="button" onClick={()=>toggleCardBtn(item.id)}
+                        className={isClicked?"bg-neutral min-w-0 flex-1 text-sm text-primary py-1  rounded-md hover:bg-greish transition-colors"
+                          : "bg-primary min-w-0 flex-1 text-neutral text-sm py-1 rounded-md hover:bg-amber-900 transition-colors" 
+                         
+                        }
+                          >
+                            {isClicked? "Approved" : "Approve Guild"}
+                          </button>
+                          
+                          <Video className="h-5 w-5 bg-neutral cursor-pointer rounded-md hover:bg-greish transition-colors" onClick={()=>alert("Ummm... this is not available yet :)")}/>
+                          <X className="h-5 w-5 cursor-pointer bg-neutral rounded-md hover:text-red-800 transition-colors"
+                          onClick={()=>handleDelete(item.id)}
+                          />
                        </div>
                     </div>
 
