@@ -1,6 +1,6 @@
 import { SlidersHorizontal, ListSortDescending, ScrollText, ShoppingBag, AtSign, Landmark,ShieldCheck, CircleCheckBig } from "lucide-react";
 import { useState, useEffect } from "react";
-import GuildDistribution from "./GuildDistribution";
+import GuildDistribution from "./GuildDistributionChart";
 
 const CommunityGuild=()=>{
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -65,7 +65,7 @@ isLoading&&(
 
     <tbody className="text-sm">
       {members.map((mem) => (
-        <tr key={mem.id} className="hover:bg-black/[0.02]">
+        <tr key={mem.id} className="hover:bg-black/2">
           <td className="py-3 px-4 align-middle">
             <div className="flex items-center gap-3 w-max">
              <img
@@ -110,7 +110,7 @@ isLoading&&(
         <GuildDistribution />
       </div>
 
-      <div className="flex flex-col mt-4 p-3 rounded-xl bg-black/[0.05]">
+      <div className="flex flex-col mt-4 p-3 rounded-xl bg-black/5">
         <div className="flex justify-between items-center">
             <div className="uppercase text-xs text-darkText/60 font-semibold">Scheduled Payout Run</div>
             <Landmark className="h-5 w-5"/>

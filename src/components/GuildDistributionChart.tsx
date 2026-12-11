@@ -16,7 +16,7 @@ const guildDistributionData: DisciplineItem[] = [
 
 const GuildDistribution = () => {
   return (
-    <div className="bg-neutral/60 rounded-2xl p-6 border border-black/5">
+    <div className="bg-neutral/60 rounded-2xl p-6 border border-black/5 ">
       <div className="mb-4">
         <h3 className="font-header text-xl font-semibold text-darkText">
           Guild Distribution
