@@ -1,6 +1,13 @@
 import{Leaf,Download, ShieldCheck} from "lucide-react";
 const adminPageHeader=()=>{
+  const handleGoToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
     return(
+
         <div className="flex items-start w-full mt-5">
             {/* div for the text content on the left  */}
         <div className="text-darkText/70 text-xs font-semibold pt-0 px-5">
@@ -16,7 +23,7 @@ const adminPageHeader=()=>{
 
          <div className="flex flex-col mt-20 mr-20">
 
-            <button className="flex bg-primary/90 rounded-full p-2 items-center transition duration-200 hover:bg-primary">
+            <button className="flex bg-primary/90 rounded-full p-2 items-center cursor-pointer transition duration-200 hover:bg-primary" onClick={()=>handleGoToSection("apps")}>
             <ShieldCheck className="w-4 h-4 text-white mr-2 font-semibold"/>
               <span className="text-xs text-white font-semibold mr-2">Review Atelier Applications</span>
               <span className="bg-pink text-xs text-darkText font-semibold rounded-full p-1">3 pending</span>

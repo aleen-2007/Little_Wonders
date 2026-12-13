@@ -34,7 +34,7 @@ if (isLoading) {
   }
     return(
          <div>
-        <div className="flex justify-between items-center mt-15">
+        <div className="flex justify-between items-center mt-15 scroll-mt-40" id="apps">
             <div className="flex flex-col">
                 <h2 className="font-header text-darkText text-2xl font-semibold">Artisan Atelier Applications & Quality Jury</h2>
                 <span className="text-sm text-primary">Review incoming small-batch workshops seeking storefront verification & certified guild seal.</span>

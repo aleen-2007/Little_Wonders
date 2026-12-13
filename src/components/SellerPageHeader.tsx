@@ -1,6 +1,8 @@
 import { BadgeCheck, Eye, Download, Plus} from "lucide-react"
 import { useState } from "react"
+import { useNavigate } from "react-router-dom";
 const SellerPageHeader=()=>{
+    const navigate = useNavigate();
     const [isActive,setIsActive]=useState<string>("moon");
     return<>
     <div className="flex flex-col justify-center">
@@ -56,7 +58,9 @@ const SellerPageHeader=()=>{
             <span className="text-xs font-semibold">Ledger</span>
         </div>
 
-        <div className="flex bg-primary px-2 py-2 rounded-full cursor-pointer hover:bg-amber-900 transition-colors">
+        <div className="flex bg-primary px-2 py-2 rounded-full cursor-pointer hover:bg-amber-900 transition-colors"
+        onClick={() => navigate("/add-product")}
+        >
         <Plus className="h-4 w-4 mr-1 text-neutral"/>
         <span className="text-xs font-semibold text-neutral">New Creation</span>
         </div>

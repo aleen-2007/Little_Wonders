@@ -1,8 +1,10 @@
 import { SlidersHorizontal, ListSortDescending, ScrollText, ShoppingBag, AtSign, Landmark,ShieldCheck, CircleCheckBig } from "lucide-react";
 import { useState, useEffect } from "react";
 import GuildDistribution from "./GuildDistributionChart";
+import useToggle from "../hooks/useToggle";
 
 const CommunityGuild=()=>{
+  const { value: clicked, toggle } = useToggle(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [members,setMembers]=useState<any[]>([]);
   const actionIcons=(icon:string)=>{
@@ -131,10 +133,14 @@ isLoading&&(
             <span className="text-xs text-darkText/70">Zero Disputes</span>
         </div>
 
-         <div className="flex bg-primary rounded-full mt-2 items-center text-neutral justify-center gap-2 hover:bg-amber-900 transition-colors cursor-pointer">
-                <CircleCheckBig className="h-4 w-4"/>
-                <span className="text-xs py-1">Approve Payout Run ($138.4k)</span>
-            </div>
+         <button
+         onClick={toggle}
+          className={`flex rounded-full mt-2 items-center justify-center cursor-pointer
+          ${clicked?"bg-neutral text-primary":"bg-primary text-neutral"}
+          `}>
+                {clicked?
+                <span className="text-xs py-1">Approved</span>:<span className="text-xs flex gap-1.5 items-center justify-center py-1"><CircleCheckBig className="h-4 w-4"/>Approve Payout Run ($138.4k)</span>}
+            </button>
       </div>
 
       </div>

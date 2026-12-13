@@ -20,7 +20,7 @@ const SearchBar=()=>{
         </div>
 
         <div className="flex gap-2 justify-between items-center ml-2 text-xs text-darkText/50 font-semibold whitespace-nowrap">
-            <span>FILTER GULID: </span>
+            <span>FILTER GUILD: </span>
             {guildFilters.map((guild)=>{
                 const isActive= guild===selectedGuild;
 
