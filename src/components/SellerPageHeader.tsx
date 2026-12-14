@@ -48,15 +48,20 @@ const SellerPageHeader=()=>{
                 </button>
         </div>
 
-        <div className="flex gap-1 bg-greish px-2 py-2 rounded-full h-8 items-center cursor-pointer hover:bg-black/10 transition-colors">
+        <button 
+        onClick={() => navigate("/shop")}
+        className="flex gap-1 bg-greish px-2 py-2 rounded-full h-8 items-center cursor-pointer hover:bg-black/10 transition-colors">
             <Eye className="h-4 w-4"/>
             <span className="text-xs font-semibold">Public Atelier</span>
-        </div>
+        </button>
 
-        <div className="flex bg-greish px-2 py-2 rounded-full items-center cursor-pointer hover:bg-black/10 transition-colors">
+        <button
+        onClick={() =>
+        alert("Ledger Summary: 142 parcels dispatched • Live ledger sync coming soon.")}
+        className="flex bg-greish px-2 py-2 rounded-full items-center cursor-pointer hover:bg-black/10 transition-colors">
             <Download className="h-4 w-4 mr-1"/>
             <span className="text-xs font-semibold">Ledger</span>
-        </div>
+        </button>
 
         <div className="flex bg-primary px-2 py-2 rounded-full cursor-pointer hover:bg-amber-900 transition-colors"
         onClick={() => navigate("/add-product")}

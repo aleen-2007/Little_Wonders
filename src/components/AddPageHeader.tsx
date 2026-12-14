@@ -21,12 +21,14 @@ function PageHeader() {
         <button
           type="button"
           className="mt-5 bg-greish/75 text-darkText text-sm font-semibold py-2 px-4 rounded-full whitespace-nowrap hover:bg-greish/100 transition cursor-pointer"
+          onClick={()=>alert("Draft saved successfully!")}
         >
           Save Draft
         </button>
         <button
           type="button"
           className="mt-5 bg-primary text-neutral text-sm font-semibold py-2 px-4 rounded-full whitespace-nowrap transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+          onClick={()=>alert("Creation Published!")}
         >
           Save & Publish Creation
         </button>

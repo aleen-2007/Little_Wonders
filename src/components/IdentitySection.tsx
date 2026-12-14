@@ -9,11 +9,7 @@ const techniques = [
   "Slow Coil Built",
 ];
 
-function IdentitySection() {
-  const [length, setLength]=useState(0);
-  const handleLength=(e:any)=>{
-    setLength(e.target.value.trim().length);
-  }
+function IdentitySection({ values, handleChange }: any) {
   const [selectedTechs,setSelectedTechs]=useState<string []>([]);
   const handleToggleTech=(tech)=>
     setSelectedTechs((prev)=>prev.includes(tech)? prev.filter((item)=> item !== tech) : [...prev,tech]);
@@ -50,17 +46,17 @@ function IdentitySection() {
             </label>
           </div>
           <div className="flex ml-auto text-darkText/50 text-xs font-semibold py-1 px-2 rounded-full">
-          <span>{String(length)}/90</span>
+          <span>{values.title.trim().length}/90</span>
           </div>
         </div>
-
-        <input
-          type="text"
-          id="creation-title"
-          placeholder="e.g., Hand-Thrown Ribbed Terracotta Pitcher"
-          className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
-           onChange={handleLength}
-        />
+<input
+  type="text"
+  id="creation-title"
+  value={values.title}
+  onChange={(e) => handleChange("title", e.target.value)}
+  placeholder="e.g., Hand-Thrown Ribbed Terracotta Pitcher"
+  className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
+/>
 
         <label
           htmlFor="provenance-headline"
@@ -68,12 +64,14 @@ function IdentitySection() {
         >
           Short Provenance Headline
         </label>
-        <input
-          type="text"
-          id="provenance-headline"
-          placeholder="e.g., Rustic earthenware fired with local Oaxaca clay."
-          className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
-        />
+  <input
+  type="text"
+  id="provenance-headline"
+  value={values.provenanceHeadline}
+  onChange={(e) => handleChange("provenanceHeadline", e.target.value)}
+  placeholder="e.g., Rustic earthenware fired with local Oaxaca clay."
+  className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
+/>
 
         {/* div for Atelier Guild Category & Kiln / Workshop Origin */}
         <div className="flex gap-4">
@@ -84,11 +82,12 @@ function IdentitySection() {
             >
               Atelier Guild Category
             </label>
-            <select
-              id="atelier-guild-category"
-              defaultValue="ceramics"
-              className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
-            >
+         <select
+  id="atelier-guild-category"
+  value={values.category}
+  onChange={(e) => handleChange("category", e.target.value)}
+  className="bg-primary/10 py-3 px-4 rounded-lg placeholder-darkText/60 text-darkText focus:outline-darkText/20"
+>
               <option value="ceramics">Ceramics</option>
               <option value="textiles">Textiles</option>
               <option value="woodworking">Woodworking</option>
@@ -162,9 +161,10 @@ function IdentitySection() {
 
         <div>
           <textarea
-            defaultValue="Formed slowly upon a traditional kick - wheel, each pitcher reflects the quiet cadence of early morning studio practice. We harvest mineral - rich red clay from the foothills of San Marcos Tlapazola, kneading it with crushed river stone for structural resilience. Fired over forty - eight hours in an open - brick wood kiln fueled by fallen oak and wild pine branches, the vessel develops a subtle gradient of scorched umber and warm ochre glaze. Safe for cooling spring water, fresh herbal infusions, or seasonal tabletop flora"
-            className="mt-2 w-full h-32 p-3 border-none rounded-lg bg-primary/10 text-darkText font-body transform focus:outline-darkText/20"
-          />
+  value={values.narrative}
+  onChange={(e) => handleChange("narrative", e.target.value)}
+  className="mt-2 w-full h-32 p-3 border-none rounded-lg bg-primary/10 text-darkText font-body transform focus:outline-darkText/20"
+/>
         </div>
         <h6 className="text-primary/70 font-body text-sm font-semibold mt-2">
           Mention firing temperatures (e.g. Cone 10 / 1280°C) and clay

@@ -8,6 +8,8 @@ const Header = () => {
     close: closeNotifications,
   } = useToggle(false);
   const navigate = useNavigate();
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const userName = localStorage.getItem("userName") || "Master Potter";
   return (
     <header className="bg-neutral flex items-center z-10 justify-between py-4 px-6 font-bold fixed top-0 w-full ">
       {/* div for the elements on the top-left on the header */}
@@ -53,7 +55,7 @@ const Header = () => {
           )}
         </div>
         <button
-          className="flex self-center items-center gap-1 bg-primary text-neutral rounded-3xl text-xs px-3 py-1 font-medium transition duration-150 hover:bg-primary/70"
+          className="flex self-center items-center gap-1 bg-primary text-neutral rounded-3xl text-xs px-3 py-1 cursor-pointer font-medium transition duration-150 hover:bg-primary/70"
           onClick={() => navigate("/add-product")}
         >
           <Plus className="w-3 h-3" />
@@ -61,12 +63,29 @@ const Header = () => {
         </button>
 
         <div>
-          <button className="flex gap-2 rounded-2xl justify-between text-xs border-2 border-gray-300 px-3 py-0.5 transition duration-150 hover:border-primary">
-            <img src="images/cat.JPG" className="size-6 rounded-full " />
-            <span className="flex font-body text-primary self-center">
-              Master Potter
-            </span>
-          </button>
+          {isLoggedIn ? (
+            <button
+              type="button"
+              className="flex gap-2 rounded-2xl justify-between text-xs border-2 border-gray-300 px-3 py-0.5 transition duration-150 hover:border-primary"
+            >
+              <img
+                src="images/cat.JPG"
+                alt={userName}
+                className="size-6 rounded-full"
+              />
+              <span className="flex font-body text-primary self-center">
+                {userName}
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="flex items-center rounded-2xl text-xs border-2 border-primary text-primary px-4 py-1 font-body transition duration-150 hover:bg-primary hover:text-neutral cursor-pointer"
+            >
+              Login
+            </button>
+          )}
         </div>
       </div>
     </header>

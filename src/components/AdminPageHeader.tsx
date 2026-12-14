@@ -30,11 +30,16 @@ const adminPageHeader=()=>{
             </button>
 
             <div className="flex"> 
-                <button className="bg-greish/80 flex rounded-full text-xs p-2 mt-2 font-semibold text-darkText transition duration-200 hover:bg-greish">
+                <button
+                 className="bg-greish/80 flex rounded-full text-xs p-2 mt-2 font-semibold text-darkText cursor-pointer transition duration-200 hover:bg-greish"
+                 onClick={() => alert("Monthly Impact Report: 4.2 Tons Plastic Avoided & 100% Carbon-Neutral Shipping!")}
+                 >
                 <Leaf className="w-4 h-4 text-darkText mr-2 font-semibold"/>
                     Monthly Impact Report
                 </button>
-                <button className="bg-greish/80 flex rounded-full text-xs p-2 mt-2 font-semibold ml-2 text-darkText transition duration-200 hover:bg-greish">
+                <button
+                onClick={() => alert("Monthly Impact Report: 4.2 Tons Plastic Avoided & 100% Carbon-Neutral Shipping!")}
+                className="bg-greish/80 cursor-pointer flex rounded-full text-xs p-2 mt-2 font-semibold ml-2 text-darkText transition duration-200 hover:bg-greish">
                 <Download className="w-4 h-4 text-darkText font-semibold"/>
                 </button>
             </div>

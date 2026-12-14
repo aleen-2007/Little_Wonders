@@ -18,6 +18,7 @@ function RightSidebarPreview() {
   const [isloading,setIsLoding]=useState<boolean>(false);
   const [isFavorite, setIsFavorite] = useState<boolean>(false);
   const [imageUrl,setImageUrl]=useState<string>("");
+  const [isClicked, setIsClicked]=useState<boolean>(false);
   useEffect(()=>{
     const fetchImage= async ()=>{
       setIsLoding(true);
@@ -187,9 +188,10 @@ function RightSidebarPreview() {
 
             <button
               type="button"
+              onClick={()=>setIsClicked(!isClicked)}
               className="bg-neutral text-darkText text-xs font-semibold rounded-full px-3 py-1.5 shadow-sm hover:bg-greish/80 transition whitespace-nowrap cursor-pointer"
             >
-              Claim Supplies
+              {isClicked?<span>requested!</span>:<span>Claim Supplies</span>}
             </button>
           </div>
         </div>

@@ -1,19 +1,29 @@
 import { Search } from "lucide-react"
-import { useState } from "react";
 const guildFilters = [
   "All (64)",
   "Kyoto Stone",
   "Oaxaca Weavers",
   "Sheffield Foundry",
 ];
-const SearchBar=()=>{
-    const [selectedGuild, setSelectedGuild] = useState<string>("All (64)");
+const SearchBar=({
+  searchQuery,
+  setSearchQuery,
+  selectedGuild,
+  setSelectedGuild,
+}: {
+  searchQuery: string;
+  setSearchQuery: (value: string) => void;
+  selectedGuild: string;
+  setSelectedGuild: (value: string) => void;
+})=>{
     return(
     <div className="flex  bg-greish/50 mt-7 p-2 rounded-lg">
         <div className="flex items-center bg-neutral/50 rounded-lg p-2 border-2 border-primary/10 flex-1 focus-within:border-primary/80 transition-colors">
             <Search className="w-4 h-4 text-darkText mr-2 font-semibold"/>
         <input
         type="text"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
         placeholder="Search patrons, makers, listings, SKU, or order ID..."
         className="w-full outline-none"
         />

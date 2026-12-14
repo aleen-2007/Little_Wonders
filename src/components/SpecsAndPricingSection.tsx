@@ -11,17 +11,19 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+
 const rawMaterials = [
   "Oaxacan Red River Clay",
   "Natural Fallen Oak Ash",
   "Local Iron Earth Wash",
 ];
 
-function SpecsAndPricingSection() {
+function SpecsAndPricingSection({ values, handleChange, onDiscard }: any) {
   const [count,setCount]=useState<number>(12);
   const [materials, setMaterials]=useState<string []>(["Oaxacan Red River Clay","Natural Fallen Oak Ash","Local Iron Earth Wash",]);
   const [newMaterial, setNewMaterial]=useState<string> ("");
   const [showInput, setShowInput] = useState<boolean>(false);
+  
   const handleNewMaterial=()=>{
    if(!newMaterial.trim())return; 
    setMaterials([...materials,newMaterial.trim()]);
@@ -113,7 +115,7 @@ function SpecsAndPricingSection() {
               <input
                 id="height"
                 type="text"
-                defaultValue="23.5"
+                name="height" value={values.height} onChange={(e) => handleChange("height", e.target.value)}
                 className="bg-transparent text-darkText rounded-md w-full min-w-0 focus:outline-none"
               />
               <span className="text-sm font-semibold text-primary/70">cm</span>
@@ -131,7 +133,7 @@ function SpecsAndPricingSection() {
               <input
                 id="DIAMETER"
                 type="text"
-                defaultValue="14.0"
+               name="diameter" value={values.diameter} onChange={(e) => handleChange("diameter", e.target.value)}
                 className="bg-transparent text-darkText rounded-md w-full min-w-0 focus:outline-none"
               />
               <span className="text-sm font-semibold text-primary/70">cm</span>
@@ -149,7 +151,7 @@ function SpecsAndPricingSection() {
               <input
                 id="WEIGHT"
                 type="text"
-                defaultValue="840"
+                name="weight" value={values.weight} onChange={(e) => handleChange("weight", e.target.value)}
                 className="bg-transparent text-darkText rounded-md w-full min-w-0 focus:outline-none"
               />
               <span className="text-sm font-semibold text-primary/70">
@@ -251,7 +253,7 @@ function SpecsAndPricingSection() {
               <input
                 id="price"
                 type="text"
-                defaultValue="95.00"
+               name="price" value={values.price} onChange={(e) => handleChange("price", e.target.value)}
                 className="bg-transparent text-darkText text-xl font-semibold font-header rounded-md w-full min-w-0 focus:outline-none"
               />
             </div>
@@ -291,7 +293,7 @@ function SpecsAndPricingSection() {
             <input
               id="Studio-Batch-SKU"
               type="text"
-              defaultValue="CRT-OAX-902"
+             name="sku" value={values.sku} onChange={(e) => handleChange("sku", e.target.value)}
               className="text-darkText text-md p-2 bg-greish/70 rounded-md border-2 border-primary/20 min-w-0 outline-none focus:border-primary transition-colors"
             />
           </div>
@@ -342,7 +344,7 @@ function SpecsAndPricingSection() {
             </label>
             <select
               id="Production-Model"
-              defaultValue="In-Stock (Dispatches 48h)"
+             name="productionModel" value={values.productionModel} onChange={(e) => handleChange("productionModel", e.target.value)}
               className="text-darkText text-sm p-2 bg-greish/70 rounded-md border-2 border-primary/20 flex-1 min-w-0 outline-none focus:border-primary transition-colors"
             >
               <option>In-Stock (Dispatches 48h)</option>
@@ -356,23 +358,30 @@ function SpecsAndPricingSection() {
       {/* Finishing & saving bar */}
       <div className="mt-4 bg-greish/70 rounded-xl flex items-center justify-between w-full p-3">
         <button
-          type="button"
-          className="text-darkText font-semibold text-sm flex items-center transition hover:text-red-700 cursor-pointer"
-        >
-          <Trash className="self-center w-4 h-4 mr-2 shrink-0" />
-          Discard Changes
-        </button>
+  type="button"
+  onClick={() => {
+    onDiscard();
+    setCount(12);
+    setMaterials(rawMaterials);
+  }}
+  className="text-darkText font-semibold text-sm flex items-center transition hover:text-red-700 cursor-pointer"
+>
+  <Trash className="self-center w-4 h-4 mr-2 shrink-0" />
+  Discard Changes
+</button>
 
         <div className="flex gap-2 items-center">
           <button
             type="button"
             className="bg-neutral/70 text-darkText text-sm font-semibold py-2 px-4 rounded-full whitespace-nowrap transition duration-500 hover:bg-greish cursor-pointer"
+          onClick={()=>alert("Draft saved successfully!")}
           >
             save draft
           </button>
           <button
             type="button"
             className="flex items-center bg-primary/85 text-neutral text-sm font-semibold py-2 px-4 rounded-full whitespace-nowrap transition duration-500 hover:bg-primary cursor-pointer"
+          onClick={()=>alert("Creation Published!")}
           >
             <Check className="self-center w-4 h-4 mr-2 shrink-0" />
             Publish Handcrafted Creation
@@ -384,3 +393,4 @@ function SpecsAndPricingSection() {
 }
 
 export default SpecsAndPricingSection;
+

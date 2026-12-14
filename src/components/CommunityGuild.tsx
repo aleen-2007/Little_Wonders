@@ -39,17 +39,7 @@ isLoading&&(
 
             <div className="flex justify-between shrink-0 gap-2">
                 <span className="text-sm text-darkText/80">Real-time status of master artisans, workshop collectives, and premier collectors.</span>
-                <div className="flex gap-2 flex-1">
-                    <button className="flex gap-2 items-center cursor-pointer bg-greish px-2 py-1 rounded-full hover:bg-gray-700/20 transition-colors">
-                        <SlidersHorizontal className="h-4 w-4"/>
-                        <span className="text-xs font-semibold">Filter</span>
-                        </button>
-
-                     <button className="flex gap-2 items-center cursor-pointer bg-greish px-2 py-1 rounded-full hover:bg-gray-700/20 transition-colors">
-                        <ListSortDescending className="h-4 w-4"/>
-                        <span className="text-xs font-semibold">Sort: Volume</span>
-                        </button>
-                </div>
+                
                  </div>
                  
 
@@ -154,4 +144,3 @@ isLoading&&(
 }
 
 export default CommunityGuild;
-

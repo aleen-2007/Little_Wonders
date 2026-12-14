@@ -2,10 +2,30 @@ import { useEffect, useState } from "react";
 import { Video, X } from "lucide-react";
 
 
-const ArtasianApps=()=>{
+const ArtasianApps=(
+  {
+  searchQuery,
+  selectedGuild,
+}: {
+  searchQuery: string;
+  selectedGuild: string;
+}
+)=>{
 const [isLoading, setIsLoading] = useState<boolean>(false);
 const [images, setImages] = useState<any[]>([]);
 const [activeIds,setActiveIds]=useState<string[]>([]);
+
+const q = searchQuery.toLowerCase().trim();
+const guildWord = selectedGuild.split(" ")[0].toLowerCase();
+
+const filteredApps = images.filter((item) => {
+  const text = `${item.name ?? ""} ${item.location ?? ""} ${item.category ?? ""} ${item.description ?? ""}`.toLowerCase();
+  const matchesSearch = !q || text.includes(q);
+  const matchesGuild = selectedGuild === "All (64)" || text.includes(guildWord);
+
+  return matchesSearch && matchesGuild;
+});
+
 const toggleCardBtn=(id:string)=>{
   setActiveIds((prev)=>prev.includes(id)? prev.filter((item)=>item !== id): [...prev,id]);
 }
@@ -39,11 +59,11 @@ if (isLoading) {
                 <h2 className="font-header text-darkText text-2xl font-semibold">Artisan Atelier Applications & Quality Jury</h2>
                 <span className="text-sm text-primary">Review incoming small-batch workshops seeking storefront verification & certified guild seal.</span>
             </div>
-            <div className="text-xs font-semibold text-primary">{images.length} Ateliers Awaiting Decision</div>
+            <div className="text-xs font-semibold text-primary">{filteredApps.length} Ateliers Awaiting Decision</div>
         </div>
 
         <div className="flex mt-3 gap-4">
-            {images.map((item)=>{
+            {filteredApps.map((item)=>{
               const isClicked= activeIds.includes(item.id);
                 const badges=item.name==="Kanto Ceramics"?["Material Provenance", "Fair Wage Guild", "Studio Video"]:
                 item.name==="Weaver's Nest"?["Indigenous Guild", "Plant Dye Purity", "Fair Return %"]:
