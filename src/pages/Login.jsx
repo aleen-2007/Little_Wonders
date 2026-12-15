@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../css/pages.css";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import useAuth from "../hooks/useAuth";
 
 function Login() {
+    const navigate = useNavigate();
     const { user, logout, loading } = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -23,6 +24,7 @@ function Login() {
         );
 
         setMessage("Welcome back, " + userCredential.user.email + "!");
+        navigate("/cart");
     } catch {
         setMessage("Invalid email or password.");
     }
