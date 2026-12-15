@@ -1,39 +1,62 @@
 {
+<<<<<<< HEAD
   "name": "react-addproduct",
+=======
+  "name": "craftique",
+>>>>>>> origin/besan-pr
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+<<<<<<< HEAD
     "build": "tsc -b && vite build",
+=======
+    "build": "vite build",
+>>>>>>> origin/besan-pr
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+<<<<<<< HEAD
     "firebase": "^13.5.1",
     "lucide-react": "^1.86.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
     "recharts": "^3.11.3",
+=======
+    "firebase": "^13.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+>>>>>>> origin/besan-pr
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+<<<<<<< HEAD
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
+=======
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+>>>>>>> origin/besan-pr
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+<<<<<<< HEAD
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
+=======
+>>>>>>> origin/besan-pr
     "vite": "^8.4.0"
   }
 }
