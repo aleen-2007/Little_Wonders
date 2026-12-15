@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Sprout, TreePine } from "lucide-react";
 const statsCards = [
   {

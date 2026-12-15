@@ -27,7 +27,6 @@ const data: BatchPoint[] = [
 const RevenueBatchChart = () => {
   return (
     <div className="rounded-2xl bg-white border border-black/10 p-6">
-      
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
           <p className="text-[11px] font-semibold tracking-wider uppercase text-black/50">
@@ -50,7 +49,6 @@ const RevenueBatchChart = () => {
         </div>
       </div>
 
-      
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
@@ -80,12 +78,26 @@ const RevenueBatchChart = () => {
             />
 
             <Tooltip
-              formatter={(value: number, name: string) => [
-                name === "piecesFired"
-                  ? `${value.toLocaleString()} pieces`
-                  : `$${value.toLocaleString()}`,
-                name === "piecesFired" ? "Pieces Fired" : "Revenue ($)",
-              ]}
+              formatter={(value, name) => {
+                const rawValue = Array.isArray(value) ? value[0] : value;
+                const numericValue =
+                  typeof rawValue === "number"
+                    ? rawValue
+                    : Number(rawValue ?? 0);
+                const seriesName = String(name ?? "");
+
+                const formattedValue =
+                  seriesName === "piecesFired"
+                    ? `${numericValue.toLocaleString()} pieces`
+                    : `$${numericValue.toLocaleString()}`;
+
+                const formattedLabel =
+                  seriesName === "piecesFired"
+                    ? "Pieces Fired"
+                    : "Revenue ($)";
+
+                return [formattedValue, formattedLabel];
+              }}
               contentStyle={{
                 backgroundColor: "#2f241d",
                 border: "none",
@@ -97,7 +109,6 @@ const RevenueBatchChart = () => {
               labelStyle={{ color: "#e5d9ce", marginBottom: "4px" }}
             />
 
-           
             <Bar
               dataKey="piecesFired"
               fill="#d6c7b8"
@@ -105,7 +116,6 @@ const RevenueBatchChart = () => {
               barSize={26}
             />
 
-            
             <Line
               type="monotone"
               dataKey="revenue"
@@ -132,4 +142,3 @@ const RevenueBatchChart = () => {
 };
 
 export default RevenueBatchChart;
-

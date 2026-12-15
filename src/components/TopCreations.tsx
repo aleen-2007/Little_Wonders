@@ -1,7 +1,7 @@
 import { useState,useEffect } from "react"
 import { ArrowRight } from "lucide-react";
 const TopCreations=()=>{
-    const[isLoading,setIsLoading]=useState<boolean>(false);
+    const[_isLoading,setIsLoading]=useState<boolean>(false);
     const [creations,setCreations]=useState<any[]>([]);
     useEffect(()=>{
         const fetchCreations= async ()=>{

@@ -11,7 +11,7 @@ const techniques = [
 
 function IdentitySection({ values, handleChange }: any) {
   const [selectedTechs,setSelectedTechs]=useState<string []>([]);
-  const handleToggleTech=(tech)=>
+  const handleToggleTech=(tech:any)=>
     setSelectedTechs((prev)=>prev.includes(tech)? prev.filter((item)=> item !== tech) : [...prev,tech]);
   return (
     <div className="flex flex-col justify-center w-full pr-6 bg-white/50 rounded-xl p-6 relative">

@@ -1,4 +1,4 @@
-import { SlidersHorizontal, ListSortDescending, ScrollText, ShoppingBag, AtSign, Landmark,ShieldCheck, CircleCheckBig } from "lucide-react";
+import {  ScrollText, ShoppingBag, AtSign, Landmark,ShieldCheck, CircleCheckBig } from "lucide-react";
 import { useState, useEffect } from "react";
 import GuildDistribution from "./GuildDistributionChart";
 import useToggle from "../hooks/useToggle";

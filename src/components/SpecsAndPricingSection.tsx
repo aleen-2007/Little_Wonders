@@ -30,7 +30,7 @@ function SpecsAndPricingSection({ values, handleChange, onDiscard }: any) {
    setNewMaterial("");
   }
   const handleDeleteMaterial=(indexToDelete:number)=>{
-    setMaterials(materials.filter((item,index)=>index !== indexToDelete));
+    setMaterials(materials.filter((_,index)=>index !== indexToDelete));
   }
   return (
     <>
