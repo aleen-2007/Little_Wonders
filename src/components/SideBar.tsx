@@ -12,7 +12,7 @@ const workspaceItems = [
 
 const platformItems = [
   { label: "Platform Governance", path: "/admin-dashboard" },
-  { label: "Craftique Storefront", path: "/storefront" },
+  { label: "Craftique Storefront", path: "/" },
 ];
 
 const SideBar = () => {
