@@ -1,29 +1,75 @@
-# Web_Project
+# React + TypeScript + Vite
 
-## Little Wonders — Handcrafted Artisan Storefront
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-A handcrafted artisan storefront and platform web application for browsing handmade creations, managing listings, placing orders, and handling seller and admin workflows.
+Currently, two official plugins are available:
 
-## Pages & Dashboards
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- **Home Page:** Main storefront landing page featuring highlighted creations, categories, and platform highlights.
-- **Shop Page:** Browse handcrafted products across the catalog.
-- **Product Details:** View detailed product information, descriptions, pricing, and purchase options.
-- **Shopping Cart:** Review selected items, update quantities, and prepare for checkout.
-- **Checkout Page:** Enter order details and complete purchases.
-- **Login & Register:** Account sign-in and registration flows.
-- **Add Product:** Interface for creating and adding new product listings.
-- **Seller Dashboard:** Manage products, orders, and seller studio activity.
-- **Admin Dashboard:** Oversee platform activity, users, and governance workflows.
+## React Compiler
 
-## Tech Stack
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- React & TypeScript
-- Tailwind CSS
-- Lucide Icons
-- MockAPI
-- Recharts
+## Expanding the ESLint configuration
 
-## Project Status
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-Work in progress — actively building and refining pages, dashboards, and interactive features.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
+
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
