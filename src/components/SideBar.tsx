@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { BadgeCheck, X } from "lucide-react";
 
@@ -19,10 +18,6 @@ const platformItems = [
 const SideBar = ({ isOpen = false, onClose }: any) => {
   const navigate = useNavigate();
   const location = useLocation();
-
-  useEffect(() => {
-    if (onClose) onClose();
-  }, [location.pathname]);
 
   const handleNavigate = (path: string) => {
     navigate(path);
