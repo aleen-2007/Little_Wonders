@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, X } from "lucide-react";
 
 const workspaceItems = [
   { label: "Overview & Stats", path: "/overview" },
@@ -15,74 +16,111 @@ const platformItems = [
   { label: "Craftique Storefront", path: "/storefront" },
 ];
 
-const SideBar = () => {
+const SideBar = ({ isOpen = false, onClose }: any) => {
   const navigate = useNavigate();
-  const location = useLocation(); 
+  const location = useLocation();
+
+  useEffect(() => {
+    if (onClose) onClose();
+  }, [location.pathname, onClose]);
+
+  const handleNavigate = (path: string) => {
+    navigate(path);
+    if (onClose) onClose();
+  };
 
   return (
-    <aside className="flex flex-col fixed top-0 left-0 gap-6 w-64 min-h-screen bg-greish text-darkText p-6">
-      <div>
-        <h6 className="text-darkText/60 text-xs mt-12 font-semibold">
-          ARTISAN WORKSPACE
-        </h6>
-      </div>
+    <>
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed top-0 right-0 bottom-0 left-0 bg-black/40 z-30 md:hidden transition-opacity"
+          aria-hidden="true"
+        />
+      )}
 
-      <nav className="text-darkText text-sm font-body font-semibold flex flex-col gap-2 justify-start">
-        {workspaceItems.map((item) => {
-          const isActive = location.pathname === item.path;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => navigate(item.path)}
-              className={
-                isActive
-                  ? "text-left p-3 rounded-2xl bg-primary text-neutral cursor-pointer"
-                  : "text-left p-3 hover:bg-primary/5 rounded-2xl transition cursor-pointer"
-              }
-            >
-              {item.label}
-            </button>
-          );
-        })}
-
-        <h4 className="text-darkText/60 text-xs mt-3 font-semibold">
-          PLATFORM VIEW
-        </h4>
-
-        {platformItems.map((item) => {
-          const isActive = location.pathname === item.path;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => navigate(item.path)}
-              className={
-                isActive
-                  ? "text-left p-3 rounded-2xl bg-primary text-neutral cursor-pointer"
-                  : "text-left p-3 hover:bg-primary/5 rounded-2xl transition cursor-pointer"
-              }
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
-
-      <div
-        className="bg-neutral/50 p-2 rounded-3xl cursor-pointer"
+      <aside
+        className={`flex flex-col justify-between fixed top-0 left-0 bottom-0 z-40 w-64 max-w-[82vw] bg-greish text-darkText p-5 sm:p-6 overflow-y-auto transition-transform duration-200 ease-out md:translate-x-0 ${
+          isOpen ? "translate-x-0 shadow-xl" : "-translate-x-full"
+        }`}
       >
-        <div className="flex gap-2">
-          <BadgeCheck className="w-4 h-4 text-primary font-semibold" />
-          <span className="text-xs text-primary font-semibold">
-            Certified Studio
-          </span>
+        <div className="flex flex-col gap-5 min-w-0">
+          <div className="flex items-center justify-between mt-14 md:mt-12">
+            <span className="text-darkText/60 text-xs font-semibold tracking-wider">
+              ARTISAN WORKSPACE
+            </span>
+
+            {onClose && (
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={onClose}
+                className="md:hidden inline-flex items-center justify-center p-1.5 rounded-lg text-darkText/70 hover:bg-primary/10 hover:text-darkText transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <nav
+            aria-label="Workspace navigation"
+            className="text-darkText text-sm font-body font-semibold flex flex-col gap-1.5"
+          >
+            {workspaceItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavigate(item.path)}
+                  className={`text-left px-3.5 py-2.5 rounded-2xl transition cursor-pointer ${
+                    isActive
+                      ? "bg-primary text-neutral"
+                      : "hover:bg-primary/5"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+
+            <span className="text-darkText/60 text-xs mt-4 mb-1 font-semibold tracking-wider">
+              PLATFORM VIEW
+            </span>
+
+            {platformItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavigate(item.path)}
+                  className={`text-left px-3.5 py-2.5 rounded-2xl transition cursor-pointer ${
+                    isActive
+                      ? "bg-primary text-neutral"
+                      : "hover:bg-primary/5"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
-        <div className="mt-2 text-xs text-darkText">
-          Sustainable pottery & stone kiln guild compliance renewed
+
+        <div className="bg-neutral/60 p-3.5 rounded-2xl mt-6 shrink-0">
+          <div className="flex items-center gap-2">
+            <BadgeCheck className="w-4 h-4 text-primary shrink-0" />
+            <span className="text-xs text-primary font-semibold">
+              Certified Studio
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs text-darkText leading-relaxed">
+            Sustainable pottery &amp; stone kiln guild compliance renewed
+          </p>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 };
 

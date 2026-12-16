@@ -1,56 +1,58 @@
-import { Search } from "lucide-react"
+import { Search } from "lucide-react";
+
 const guildFilters = [
   "All (64)",
   "Kyoto Stone",
   "Oaxaca Weavers",
   "Sheffield Foundry",
 ];
-const SearchBar=({
+
+const SearchBar = ({
   searchQuery,
   setSearchQuery,
   selectedGuild,
   setSelectedGuild,
-}: {
-  searchQuery: string;
-  setSearchQuery: (value: string) => void;
-  selectedGuild: string;
-  setSelectedGuild: (value: string) => void;
-})=>{
-    return(
-    <div className="flex  bg-greish/50 mt-7 p-2 rounded-lg">
-        <div className="flex items-center bg-neutral/50 rounded-lg p-2 border-2 border-primary/10 flex-1 focus-within:border-primary/80 transition-colors">
-            <Search className="w-4 h-4 text-darkText mr-2 font-semibold"/>
-        <input
-        type="text"
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        placeholder="Search patrons, makers, listings, SKU, or order ID..."
-        className="w-full outline-none"
-        />
+}: any) => {
+  return (
+    <section className="w-full min-w-0 px-4 sm:px-6 mt-6">
+      <div className="flex flex-col lg:flex-row lg:items-center gap-3 bg-greish/50 p-3 rounded-xl w-full min-w-0">
+       
+        <div className="flex items-center bg-neutral/70 rounded-lg px-3 py-2 border-2 border-primary/10 w-full lg:flex-1 min-w-0 focus-within:border-primary/80 transition-colors">
+          <Search className="w-4 h-4 text-darkText mr-2 shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search patrons, makers, listings, SKU, or order ID..."
+            className="w-full min-w-0 bg-transparent text-xs sm:text-sm text-darkText placeholder:text-darkText/50 outline-none"
+          />
         </div>
 
-        <div className="flex gap-2 justify-between items-center ml-2 text-xs text-darkText/50 font-semibold whitespace-nowrap">
-            <span>FILTER GUILD: </span>
-            {guildFilters.map((guild)=>{
-                const isActive= guild===selectedGuild;
+        <div className="flex flex-wrap items-center gap-2 text-xs text-darkText/60 font-semibold shrink-0">
+          <span className="whitespace-nowrap mr-0.5">FILTER GUILD:</span>
 
-                return(
-                    <button
-                    key={guild}
-                    type="button"
-                    onClick={()=>setSelectedGuild(guild)}
-                    className={
-                        isActive? "px-3 py-1 rounded-full text-xs font-semibold bg-primary text-neutral transition cursor-pointer"
-                        :"px-3 py-1 rounded-full text-xs font-semibold bg-greish/70 text-darkText hover:bg-greish transition cursor-pointer"
-                    }
-                    >
-                        {guild}
-                    </button>
-                )
-            })}
+          {guildFilters.map((guild) => {
+            const isActive = guild === selectedGuild;
+
+            return (
+              <button
+                key={guild}
+                type="button"
+                onClick={() => setSelectedGuild(guild)}
+                className={
+                  isActive
+                    ? "px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-neutral transition whitespace-nowrap cursor-pointer"
+                    : "px-3 py-1.5 rounded-full text-xs font-semibold bg-greish/70 text-darkText hover:bg-greish transition whitespace-nowrap cursor-pointer"
+                }
+              >
+                {guild}
+              </button>
+            );
+          })}
         </div>
-        
-    </div>
-    )
-}
+      </div>
+    </section>
+  );
+};
+
 export default SearchBar;
