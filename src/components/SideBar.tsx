@@ -22,7 +22,7 @@ const SideBar = ({ isOpen = false, onClose }: any) => {
 
   useEffect(() => {
     if (onClose) onClose();
-  }, [location.pathname, onClose]);
+  }, [location.pathname]);
 
   const handleNavigate = (path: string) => {
     navigate(path);
